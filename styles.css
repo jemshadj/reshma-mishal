@@ -93,7 +93,10 @@ footer{padding:2rem 1.4rem 5rem;text-align:center}
 .more:empty{display:none}
 .two .more span{font-weight:400}
 .more a{color:var(--sage);text-decoration:none;border-bottom:1px solid var(--gold)}
-.comp{font-size:1.15rem;font-weight:600;margin:.4rem 0}
+/* "Best compliments from": script heading, elegant italic names with small diamond separators */
+.comp-title{font-family:'Pinyon Script',cursive;font-weight:400;font-size:2.5rem;line-height:1.1;color:var(--gold)}
+.comp{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.4rem;line-height:1.35;letter-spacing:.01em;color:var(--sage);margin:.1rem 0}
+.comp+.comp::before{content:"";display:block;width:6px;height:6px;margin:.6rem auto;background:var(--gold);opacity:.75;transform:rotate(45deg)}
 [hidden]{display:none!important}
 /* Photo section on the main page (switch off with photoBand: false in wedding.js) */
 .photo-band{display:none;padding:0}
