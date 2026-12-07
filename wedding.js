@@ -19,7 +19,7 @@ window.WEDDING = {
   brideAddress: "Baithul Noor, E K Nagar, Illiyamkadu, Peruvemba",   // type the bride's home address here (leave "" to hide it)
   // OPTIONAL extra details for each family. Leave "" to hide a line. Several phone numbers: separate with commas.
   groomPostOffice: "Chalakudi Head Post Office",   groomPin: "680307",   groomPhone: "~",     // e.g. "Chalakudy",  "680307",  "+91 98765 43210"
-  bridePostOffice: "Peruvemba",   bridePin: "678531",   bridePhone: "+91-8547928896",
+  bridePostOffice: "Peruvemba",   bridePin: "678531",   bridePhone: "+91-8547928316",
 
   /* ---------- Date & time (used by countdown, calendar and PDF) ---------- */
   eventName: "Nikah",
