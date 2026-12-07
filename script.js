@@ -5,6 +5,12 @@
 const W = window.WEDDING;
 const $ = s => document.querySelector(s);
 
+/* ---- 0a. Start the cover animation only once the fonts are ready (or after 1.5 s), so text never jumps while it fades in ---- */
+Promise.race([
+  Promise.all(['"Pinyon Script"', 'Amiri', 'Jost'].map(f => document.fonts.load('1em ' + f))),
+  new Promise(done => setTimeout(done, 1500))
+]).catch(() => {}).then(() => requestAnimationFrame(() => document.body.classList.add('ready')));
+
 /* ---- 0. Pictures on/off - set in wedding.js (false = plain design without that picture) ---- */
 if (W.coverArt !== false)     document.body.classList.add('img-cover');
 if (W.photoBand !== false)    document.body.classList.add('img-band');
@@ -158,9 +164,12 @@ $('#ics').onclick = () => {
 /* ---- 8. Music (plays only the file named in wedding.js, from the assets folder) ---- */
 const aud = $('#aud');
 aud.volume = 0.4;
+aud.preload = 'none';   // do not download the music while the cover is animating
 function hideMusic() { $('#music').style.display = 'none'; }   // no file / cannot play -> hide the button
 if (W.music) { aud.src = W.music; aud.onerror = hideMusic; } else { hideMusic(); }
 function playMusic() { if (aud.src) aud.play().catch(() => {}); }
+// a few seconds after the cover has finished, fetch only the music's info (not the whole file) so it can start quickly
+setTimeout(() => { if (aud.src && aud.paused) { aud.preload = 'metadata'; aud.load(); } }, 5000);
 
 // Bottom-right button: speaker = sound on (green), crossed speaker = muted / not playing
 function showState() {
