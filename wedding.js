@@ -23,8 +23,8 @@ window.WEDDING = {
 
   /* ---------- Date & time (used by countdown, calendar and PDF) ---------- */
   eventName: "Nikah",
-  date: "2026-12-10",     // YYYY-MM-DD
-  time: "16:27",          // 24-hour clock, HH:MM  (15:30 = 3:30 PM)
+  date: "2026-05-08",     // YYYY-MM-DD
+  time: "10:30",          // 24-hour clock, HH:MM  (15:30 = 3:30 PM)
   timezone: "+05:30",     // India. Leave as it is.
   durationHours: 4,       // how long the calendar reminder lasts
 
@@ -70,7 +70,7 @@ window.WEDDING = {
   sealArabic: "ر م",     // only used by the "arabic" design: the two Arabic initials, bride first
 
   /* ---------- Pictures: set a line to false to switch that picture off and get the plain design back ---------- */
-  coverArt: false,        // crescent moon, stars and desert dunes with palms on the cover. false = plain soft background
+  coverArt: true,        // crescent moon, stars and desert dunes with palms on the cover. false = plain soft background
   photoBand: false,       // the hands photo section on the main page
   footerPhoto: false,     // soft hands photo behind the closing dua at the bottom
   photoCaption: ""    // text on the photo section ("" = no text)
