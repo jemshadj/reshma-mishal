@@ -149,6 +149,41 @@ footer{padding:2rem 1.4rem 5rem;text-align:center}
 @keyframes ripple{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.45);opacity:0}}
 #mono{font-family:'Pinyon Script',cursive;font-size:1.8rem;line-height:1;color:#f3dfa0;white-space:nowrap}
 #mono i{font-size:1rem;font-style:normal;margin:0 .05em;color:#e6c46c}
+/* Cover seal designs - pick one with sealDesign in wedding.js. ("wax" is the base look above.) */
+.seal-interlaced{background:radial-gradient(circle at 35% 30%,#6f917f,#3f5d4f 65%,#2f4a3e)}
+.seal-interlaced::before{content:"";position:absolute;inset:5px;border:1px solid rgba(243,223,160,.6);border-radius:50%}
+.seal-interlaced #mono{font-size:2.15rem;letter-spacing:-.2em;padding-right:.2em;transform:translateX(-2px)}
+.seal-interlaced #mono b{font-weight:400;color:#e6c46c}
+.seal-stacked{background:#fffdf8;border:1px solid #a98a4a;box-shadow:0 0 0 3px #fffdf8,0 0 0 4px #d9c590,0 8px 20px rgba(110,90,50,.25)}
+.seal-stacked #mono{display:flex;flex-direction:column;align-items:center;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.3rem;line-height:.95;letter-spacing:.05em;color:#4d6b5d}
+.seal-stacked #mono i{font-family:'Pinyon Script',cursive;font-size:1.05rem;margin:-1px 0;color:#a98a4a}
+.seal-foil{background:radial-gradient(circle at 32% 28%,#fbeaa8,#e0b95a 45%,#b8862f);box-shadow:0 0 0 3px #f9f2e2,0 0 0 4px #8a6420,0 8px 20px rgba(138,100,32,.35)}
+.seal-foil::before{content:"";position:absolute;inset:5px;border:1px solid rgba(60,40,0,.45);border-radius:50%}
+.seal-foil #mono{font-family:Cinzel,serif;font-weight:500;font-size:1.5rem;letter-spacing:.06em;color:#2c4a3d}
+.seal-foil #mono i{font-size:1rem;color:#8a6420}
+.seal-crescent #mono,.seal-arabic #mono,.seal-ornate #mono{display:flex;align-items:center;gap:3px}
+.seal-crescent #mono{font-size:1.55rem}
+.seal-crescent #mono em{display:block;width:15px;height:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z' fill='%23e6c46c'/%3E%3C/svg%3E") center/contain no-repeat}
+.seal-arabic #mono{font-family:Amiri,serif;direction:rtl;font-size:2rem;line-height:1.2}
+.seal-arabic #mono em,.seal-ornate #mono em{display:block;width:4px;height:4px;background:#e6c46c;transform:rotate(45deg)}
+.seal-ornate{background:radial-gradient(circle at 35% 30%,#6f917f,#3f5d4f 62%,#2c4a3d)}
+.seal-ornate::before{content:"";position:absolute;inset:4px;border:1px solid rgba(243,223,160,.65);border-radius:50%}
+.seal-ornate #mono{font-family:'Cinzel Decorative',serif;font-weight:700;font-size:1.45rem}
+.seal-half{background:linear-gradient(115deg,#4d6b5d 0 50%,#dcb860 50% 100%)}
+.seal-half #mono{display:flex;gap:1px;font-family:'Abril Fatface',serif;font-size:1.8rem;color:#fffdf8}
+.seal-half #mono span:last-child{color:#2c4a3d}
+.seal-calm{background:#fffdf8;border:1px solid #a98a4a;box-shadow:0 0 0 3px #fffdf8,0 0 0 4px #d9c590,0 8px 20px rgba(110,90,50,.25)}
+.seal-calm::before{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6f917f,#4d6b5d 65%,#3c5748)}
+.seal-calm #mono{position:relative;font-family:Marcellus,serif;font-size:1.25rem;letter-spacing:.04em;color:#fffdf8;margin-top:-4px}
+.seal-calm #mono em{position:absolute;left:50%;bottom:-12px;width:9px;height:9px;margin-left:-4.5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z' fill='%23e6c46c'/%3E%3C/svg%3E") center/contain no-repeat}
+.seal-patch{background:repeating-linear-gradient(45deg,#4d6b5d 0 1px,#547563 1px 2px)}
+.seal-patch::before{content:"";position:absolute;inset:4px;border:1.5px dashed #e6c46c;border-radius:50%}
+.seal-patch #mono{font-family:'Rozha One',serif;font-size:1.5rem;color:#f0d27a;text-shadow:0 1px 0 #b8862f,0 2px 3px rgba(0,0,0,.35)}
+.seal-patch #mono i{font-size:1rem;margin:0 1px;color:#f0d27a}
+.seal-diamond{background:#fffdf8;border:1px solid #a98a4a;box-shadow:0 0 0 3px #fffdf8,0 0 0 4px #d9c590,0 8px 20px rgba(110,90,50,.25)}
+.seal-diamond::before{content:"";position:absolute;inset:12px;background:#4d6b5d;border:1px solid #a98a4a;transform:rotate(45deg)}
+.seal-diamond #mono{position:relative;font-family:Spectral,serif;font-style:italic;font-weight:600;font-size:1.2rem;letter-spacing:.04em;color:#fffdf8}
+
 .open-btn:active .seal{transform:scale(.93)}
 #cover.open .seal{transform:scale(1.25)}
 /* COVER entrance (when the link is opened). It waits until the fonts are ready (body.ready) so text never jumps, and animates only opacity/transform so it stays smooth */

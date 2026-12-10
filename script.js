@@ -5,9 +5,42 @@
 const W = window.WEDDING;
 const $ = s => document.querySelector(s);
 
+/* ---- Cover seal: the design is chosen with sealDesign in wedding.js (or preview one with ?seal=name in the link) ---- */
+const initial = name => (name || '').trim().charAt(0).toUpperCase();
+const SR = initial(W.bride), SM = initial(W.groom);                 // the two initials, bride first
+const sealAr = (W.sealArabic || '').trim().split(/\s+/);
+const SEALS = {                                                      // html = what is written inside the seal; google/font = extra font to load
+  interlaced: { html: `${SR}<b>${SM}</b>` },                                                                   // design no. 2
+  wax:        { html: `${SR}<i>&amp;</i>${SM}` },                                                                // no. 1
+  stacked:    { html: `<span>${SR}</span><i>&amp;</i><span>${SM}</span>` },                                      // no. 3
+  foil:       { html: `${SR}<i>·</i>${SM}`, google: 'Cinzel:wght@500', font: '500 1em Cinzel' },                 // no. 4
+  crescent:   { html: `${SR}<em></em>${SM}` },                                                                  // no. 5
+  arabic:     { html: `${sealAr[0] || ''}<em></em>${sealAr[1] || ''}` },                                         // no. 6
+  ornate:     { html: `${SR}<em></em>${SM}`, google: 'Cinzel+Decorative:wght@700', font: '700 1em "Cinzel Decorative"' },   // no. 25
+  half:       { html: `<span>${SR}</span><span>${SM}</span>`, google: 'Abril+Fatface', font: '1em "Abril Fatface"' },      // no. 27
+  calm:       { html: `${SR}&nbsp;&nbsp;${SM}<em></em>`, google: 'Marcellus', font: '1em Marcellus' },                      // no. 32
+  patch:      { html: `${SR}<i>&amp;</i>${SM}`, google: 'Rozha+One', font: '1em "Rozha One"' },                            // no. 41
+  diamond:    { html: `${SR} ${SM}`, google: 'Spectral:ital,wght@1,600', font: 'italic 600 1em Spectral' }                  // no. 46
+};
+let sealFontReady = Promise.resolve();
+function applySeal(name) {
+  const d = SEALS[name] ? name : 'interlaced';
+  $('.seal').className = 'seal seal-' + d;
+  $('#mono').innerHTML = SEALS[d].html;
+  if (SEALS[d].google) {                                             // load the extra font only for the design that needs it
+    const link = document.createElement('link');
+    link.rel = 'stylesheet'; link.href = 'https://fonts.googleapis.com/css2?family=' + SEALS[d].google + '&display=swap';
+    sealFontReady = new Promise(done => { link.onload = () => document.fonts.load(SEALS[d].font).then(done, done); link.onerror = done; });
+    document.head.appendChild(link);
+  }
+  return d;
+}
+applySeal(new URLSearchParams(location.search).get('seal') || W.sealDesign);
+window.applySeal = applySeal;
+
 /* ---- 0a. Start the cover animation only once the fonts are ready (or after 1.5 s), so text never jumps while it fades in ---- */
 Promise.race([
-  Promise.all(['"Pinyon Script"', 'Amiri', 'Jost'].map(f => document.fonts.load('1em ' + f))),
+  Promise.all(['"Pinyon Script"', 'Amiri', 'Jost'].map(f => document.fonts.load('1em ' + f)).concat(sealFontReady)),
   new Promise(done => setTimeout(done, 1500))
 ]).catch(() => {}).then(() => requestAnimationFrame(() => document.body.classList.add('ready')));
 
@@ -35,8 +68,6 @@ document.title = `${W.brideFull} & ${W.groomFull} · Wedding Invitation`;
 // Long names get a slightly smaller size so they never overflow
 document.querySelectorAll('.names').forEach(n => { if (n.textContent.length > 22) n.classList.add('long'); });
 
-/* Cover seal: the couple's initials, bride first (e.g. R & M) */
-$('#mono').innerHTML = `${W.bride.trim()[0].toUpperCase()}<i>&amp;</i>${W.groom.trim()[0].toUpperCase()}`;
 
 /* Optional family details: post office, PIN and phone (hidden when empty in wedding.js) */
 const moreLines = (post, pin, phone) => [
