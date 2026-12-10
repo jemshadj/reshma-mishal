@@ -23,8 +23,8 @@ window.WEDDING = {
 
   /* ---------- Date & time (used by countdown, calendar and PDF) ---------- */
   eventName: "Nikah",
-  date: "2027-05-08",     // YYYY-MM-DD
-  time: "10:30",          // 24-hour clock, HH:MM  (15:30 = 3:30 PM)
+  date: "2026-12-10",     // YYYY-MM-DD
+  time: "16:27",          // 24-hour clock, HH:MM  (15:30 = 3:30 PM)
   timezone: "+05:30",     // India. Leave as it is.
   durationHours: 4,       // how long the calendar reminder lasts
 
