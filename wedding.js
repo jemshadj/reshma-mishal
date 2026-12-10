@@ -27,7 +27,7 @@ window.WEDDING = {
   time: "10:30",          // 24-hour clock, HH:MM  (15:30 = 3:30 PM)
   timezone: "+05:30",     // India. Leave as it is.
   durationHours: 4,       // how long the calendar reminder lasts
-
+ 
   /* ---------- Venue ---------- */
   venueName: "MALAZ Convention Center",                 // EXAMPLE
   venueAddress: "MJ45+P3V, Thenkurshi road, pannicode, kunissery, Erimayur-II, Keralam 678681",   // EXAMPLE
