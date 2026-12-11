@@ -53,14 +53,36 @@
     <p class="small date" data-k="dateText"></p>
     <p class="note invited">You are warmly invited, Insha Allah</p>
     <div class="div"><svg class="ic"><use href="#i-star"/></svg></div>
-    <p class="small" style="margin:.2rem 0 0">Counting down</p>
-    <div class="count">
-      <div><b id="d">00</b><small>Days</small></div>
-      <div><b id="h">00</b><small>Hours</small></div>
-      <div><b id="m">00</b><small>Mins</small></div>
-      <div><b id="s">00</b><small>Secs</small></div>
+    <div class="cdwrap">
+      <p class="small" id="cdLabel" style="margin:.2rem 0 0">Counting down</p>
+      <div class="count">
+        <div><b id="d">00</b><small>Days</small></div>
+        <div><b id="h">00</b><small>Hours</small></div>
+        <div><b id="m">00</b><small>Mins</small></div>
+        <div><b id="s">00</b><small>Secs</small></div>
+      </div>
+      <p id="done" class="note"></p>
     </div>
-    <!-- <p id="done" class="note"></p>
+
+    <!-- WEDDING-DAY PANEL: replaces the countdown when the time reaches zero (preview it with ?preview=zero) -->
+    <div class="today" id="today" hidden>
+      <span class="b"></span><span class="b"></span><span class="b"></span>
+      <svg class="ic spk" style="left:7%;top:13%;animation-delay:.1s"><use href="#i-star"/></svg>
+      <svg class="ic spk" style="left:88%;top:10%;animation-delay:.9s"><use href="#i-star"/></svg>
+      <svg class="ic spk" style="left:4%;top:50%;animation-delay:1.6s"><use href="#i-star"/></svg>
+      <svg class="ic spk" style="left:92%;top:52%;animation-delay:.5s"><use href="#i-star"/></svg>
+      <svg class="ic spk" style="left:14%;top:88%;animation-delay:1.2s"><use href="#i-star"/></svg>
+      <svg class="ic spk" style="left:82%;top:90%;animation-delay:2s"><use href="#i-star"/></svg>
+      <p class="small" id="todayLabel"></p>
+      <h3 class="today-title" id="todayTitle"></h3>
+      <p class="today-line" id="todayLine"></p>
+      <div class="div"><svg class="ic"><use href="#i-star"/></svg></div>
+      <p class="today-venue" data-k="venueName"></p>
+      <a class="btn" id="todayDir" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Get directions</a>
+      <p class="note" id="todayDua"></p>
+    </div>
+
+    <!-- (the menu is switched off, as you had it)
     <nav class="menu" aria-label="Menu">
       <a href="#family">Family</a><a href="#date">Date</a><a href="#map">Map</a><a href="#save">Save</a>
     </nav> -->
@@ -142,6 +164,8 @@
 
   <!-- MUSIC: plays the file named in wedding.js (from the assets folder) -->
   <audio id="aud" loop preload="none"></audio>
+  <!-- PREVIEW BAR: only appears when the link has ?preview=... -->
+  <div id="pv" hidden><b>Preview</b><a href="?preview=before">Before</a><a href="?preview=day">Wedding day</a><a href="?preview=zero">Time zero</a><a href="?preview=now">Started</a></div>
   <div id="music"><button id="play" aria-label="Mute or unmute music"><svg class="ic"><use href="#i-mute"/></svg></button></div>
 </div>
 

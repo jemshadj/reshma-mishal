@@ -61,6 +61,8 @@ W.dateText = new Date(`${W.date}T12:00:00`).toLocaleDateString('en-IN',
 W.groomFull = W.groomFull || W.groom;
 W.brideFull = W.brideFull || W.bride;
 W.complimentsTitle = W.complimentsTitle || 'Best Compliments From';
+W.dayMessage = W.dayMessage || 'Alhamdulillah, our special day is here.';
+W.dayDua = W.dayDua === undefined ? 'Please keep us in your duas.' : W.dayDua;
 
 /* ---- 2. Put the text into the page (every data-k="name" element) ---- */
 document.querySelectorAll('[data-k]').forEach(el => el.textContent = W[el.dataset.k] || '');
@@ -103,7 +105,9 @@ $('#open').onclick = () => {
   $('#cover').classList.add('open');
   document.body.classList.remove('lock');
   playMusic();
-  if (Date.now() >= start || location.search.includes('popper')) popper();   // add ?popper to the link to preview it
+  opened = true;
+  if (phase !== 'before' || location.search.includes('popper')) popper();   // wedding day (or later): party popper as the cover opens
+  if (phase === 'zero') setTimeout(() => $('#today').classList.add('show'), 700);   // celebration panel effects start with the page
 };
 
 /* ---- 4. Fade-in when scrolling ---- */
@@ -112,25 +116,62 @@ const seen = new IntersectionObserver(list => list.forEach(e => {
 }), { threshold: 0.15 });
 document.querySelectorAll('.rv').forEach(el => seen.observe(el));
 
-/* ---- 5. Countdown ---- */
+/* ---- 5. Countdown + wedding-day states ----
+   before : normal countdown
+   day    : the wedding date has started -> the countdown shows the "Alhamdulillah" message
+   zero   : the time has come -> the countdown is REPLACED by a celebration panel (+ double party popper)
+   PREVIEW (add to the link):  ?preview=day   ?preview=zero (watch it reach zero live)   ?preview=now   ?preview=before   */
+const PREVIEW = new URLSearchParams(location.search).get('preview');
+const dayStart = Date.parse(W.date + 'T00:00:00' + W.timezone);
+const previewNow = { before: +start - 5 * 864e5,
+                     day: Math.min(Math.max(+start - 3 * 36e5, dayStart + 36e5), +start - 6e4),
+                     zero: +start - 8e3, now: +start + 12e4 }[PREVIEW];
+const clock = (offset => () => Date.now() + offset)(previewNow ? previewNow - Date.now() : 0);   // "now" (shifted when previewing)
+const tzm = /([+-])(\d\d):?(\d\d)/.exec(W.timezone) || ['', '+', '05', '30'];
+const tzMs = (tzm[1] === '-' ? -1 : 1) * (tzm[2] * 60 + +tzm[3]) * 6e4;
+const phaseNow = () => clock() >= +start ? 'zero' : (new Date(clock() + tzMs).toISOString().slice(0, 10) === W.date ? 'day' : 'before');
+
+const hero = $('.hero'), today = $('#today');
+let phase = null, opened = false;
+function setPhase(p, live) {
+  phase = p; hero.dataset.phase = p;
+  if (p === 'day') {
+    $('#cdLabel').textContent = 'Today is the day, Insha Allah';
+    $('#done').textContent = W.dayMessage;
+  }
+  if (p === 'zero') {
+    const [title, ...rest] = W.dayMessage.split(',');
+    $('#todayLabel').textContent = 'Today · ' + W.timeText;
+    $('#todayTitle').textContent = title.trim();
+    $('#todayLine').textContent = rest.join(',').trim();
+    $('#todayDua').textContent = W.dayDua || '';
+    $('#todayDir').href = $('#dir').href;
+    today.hidden = false;
+    if (live && opened) { today.classList.add('show'); popper(); setTimeout(popper, 1400); }   // reached zero while the page is open
+  }
+}
 const shown = {};
 function setNum(id, n) {
   const text = String(n).padStart(2, '0');
   if (shown[id] !== text) { $('#' + id).textContent = text; shown[id] = text; }
 }
-let ended = Date.now() >= start;   // true if the wedding time had already passed when the page loaded
 function tick() {
-  const t = Math.max(0, start - Date.now());
+  const t = Math.max(0, +start - clock());
   setNum('d', Math.floor(t / 864e5));
   setNum('h', Math.floor(t / 36e5) % 24);
   setNum('m', Math.floor(t / 6e4) % 60);
   setNum('s', Math.floor(t / 1e3) % 60);
-  if (t === 0) {
-    $('#done').textContent = 'Alhamdulillah, our special day is here.';
-    if (!ended) { ended = true; popper(); }                    // countdown just reached zero -> party popper
-  }
+  const p = phaseNow();
+  if (p !== phase) setPhase(p, true);
 }
+setPhase(phaseNow(), false);
 tick(); setInterval(tick, 1000);
+
+/* Preview bar (only when the link has ?preview=...) */
+if (PREVIEW) {
+  $('#pv').hidden = false;
+  document.querySelectorAll('#pv a').forEach(a => a.classList.toggle('on', a.search === '?preview=' + PREVIEW));
+}
 
 /* ---- 5b. Party popper: a short confetti burst from both bottom corners, then it removes itself ---- */
 function popper() {

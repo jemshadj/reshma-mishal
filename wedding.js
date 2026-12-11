@@ -43,6 +43,12 @@ window.WEDDING = {
   invitationOutro: "Insha Allah, your presence and duas will make our joy complete. May Allah bless them with love, mercy and barakah. Ameen.",
   closing: "With love, the families",
 
+  /* ---------- Wedding day messages ---------- */
+  // On the wedding day the countdown shows this line. When the time reaches zero the countdown is replaced by a
+  // celebration panel: the words before the comma become the big title, the rest sits under it.
+  dayMessage: "Alhamdulillah, our special day is here.",
+  dayDua: "Please keep us in your duas.",      // small line at the bottom of that panel ("" = hide)
+
   /* ---------- "Best compliments from" (bottom of the page) ---------- */
   // Leave the list empty [] and the whole section stays hidden. Add one name or line per item:
   complimentsTitle: "Best Compliments From",
