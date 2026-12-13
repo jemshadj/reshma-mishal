@@ -94,7 +94,7 @@ fillMore($('#groomMore'), W.groomPostOffice, W.groomPin, W.groomPhone);
 /* "Best compliments from": the section appears only when names are added in wedding.js */
 if (Array.isArray(W.compliments) && W.compliments.length) {
   $('#compliments').hidden = false;
-  W.compliments.forEach(t => { const p = document.createElement('p'); p.className = 'comp'; p.textContent = t; $('#complimentsList').appendChild(p); });
+  W.compliments.forEach(t => { const p = document.createElement('p'); p.className = 'comp'; p.innerHTML = t; $('#complimentsList').appendChild(p); });
 }
 
 /* Opening page: its parts glide in one after another once the cover opens */
