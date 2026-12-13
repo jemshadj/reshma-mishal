@@ -52,7 +52,7 @@ window.WEDDING = {
   /* ---------- "Best compliments from" (bottom of the page) ---------- */
   // Leave the list empty [] and the whole section stays hidden. Add one name or line per item:
   complimentsTitle: "Best Compliments From",
-  compliments: ["Muhammed Jemshad J , Rehana Fathima J , Our dear relatives and friends", "Neighbours and well-wishers"],      // e.g. ["Our dear relatives and friends", "Neighbours and well-wishers"]
+  compliments: ["Muhammed Jemshad J  &  Rehana Fathima J" , "Our dear relatives and friends", "Neighbours and well-wishers"],      // e.g. ["Our dear relatives and friends", "Neighbours and well-wishers"]
 
   /* ---------- Quran verse (main) ---------- */
   verseArabic: "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ",
