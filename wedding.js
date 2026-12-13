@@ -13,7 +13,7 @@ window.WEDDING = {
   // Leave "" to use the short names above.
   groomFull: "Mishal. M",    // e.g. "Mishal M"  or  "Mishal Minhaj"
   brideFull: "Reshma. J",    // e.g. "Reshma J"  or  "Reshma Jalaludeen"
-  groomParents: "S/o M. K. Minhaj & Dr. P. A. Sherina ",      // EXAMPLE
+  groomParents: "S/o M. K. Minhaj & Dr. P. A. Sherena ",      // EXAMPLE
   brideParents: "D/o Jalaludeen. M & Sajina Begam. A", // EXAMPLE
   groomAddress: "Muthalper House, Palace Road, Chalakudy",   // type the groom's home address here (leave "" to hide it)
   brideAddress: "Baithul Noor, E K Nagar, Illiyamkadu, Peruvemba",   // type the bride's home address here (leave "" to hide it)
@@ -52,7 +52,7 @@ window.WEDDING = {
   /* ---------- "Best compliments from" (bottom of the page) ---------- */
   // Leave the list empty [] and the whole section stays hidden. Add one name or line per item:
   complimentsTitle: "Best Compliments From",
-  compliments: ["Our dear relatives and friends", "Neighbours and well-wishers"],      // e.g. ["Our dear relatives and friends", "Neighbours and well-wishers"]
+  compliments: ["Muhammed Jemshad J , Rehana Fathima J , Our dear relatives and friends", "Neighbours and well-wishers"],      // e.g. ["Our dear relatives and friends", "Neighbours and well-wishers"]
 
   /* ---------- Quran verse (main) ---------- */
   verseArabic: "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ",
