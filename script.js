@@ -38,14 +38,23 @@ function applySeal(name) {
 applySeal(new URLSearchParams(location.search).get('seal') || W.sealDesign);
 window.applySeal = applySeal;
 
+/* Cover picture: wait until it is decoded too, so the cover never pops in half-drawn */
+const coverImgReady = W.coverImage
+  ? new Promise(done => { const im = new Image(); im.onload = im.onerror = done; im.src = W.coverImage; if (im.decode) im.decode().then(done, done); })
+  : Promise.resolve();
+
 /* ---- 0a. Start the cover animation only once the fonts are ready (or after 1.5 s), so text never jumps while it fades in ---- */
 Promise.race([
-  Promise.all(['"Pinyon Script"', 'Amiri', 'Jost'].map(f => document.fonts.load('1em ' + f)).concat(sealFontReady)),
+  Promise.all(['"Pinyon Script"', 'Amiri', 'Jost'].map(f => document.fonts.load('1em ' + f)).concat(sealFontReady, coverImgReady)),
   new Promise(done => setTimeout(done, 1500))
 ]).catch(() => {}).then(() => requestAnimationFrame(() => document.body.classList.add('ready')));
 
 /* ---- 0. Pictures on/off - set in wedding.js (false = plain design without that picture) ---- */
 if (W.coverArt !== false)     document.body.classList.add('img-cover');
+if (W.coverImage) {                                              // picture cover (see coverImage in wedding.js)
+  document.body.classList.add('cover-photo');
+  $('#cover').style.setProperty('--cover-img', 'url("' + W.coverImage + '")');
+}
 if (W.photoBand !== false)    document.body.classList.add('img-band');
 if (W.footerPhoto !== false)  document.body.classList.add('img-footer');
 
@@ -235,7 +244,7 @@ $('#ics').onclick = () => {
 
 /* ---- 8. Music (plays only the file named in wedding.js, from the assets folder) ---- */
 const aud = $('#aud');
-aud.volume = 0.4;
+aud.volume = W.musicVolume === undefined ? 1 : Math.min(1, Math.max(0, W.musicVolume));   // was fixed at 0.4 (too quiet)
 aud.preload = 'none';   // do not download the music while the cover is animating
 function hideMusic() { $('#music').style.display = 'none'; }   // no file / cannot play -> hide the button
 if (W.music) { aud.src = W.music; aud.onerror = hideMusic; } else { hideMusic(); }

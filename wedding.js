@@ -68,6 +68,7 @@ window.WEDDING = {
   // Put your MP3 in the "assets" folder and keep this name (or change it).
   // If the file is missing, the music button is simply hidden.
   music: "assets/wedding-music.mp3",
+  musicVolume: 1,          // 0 = silent ... 1 = loudest (the guest's phone volume still applies)
 
   /* ---------- Cover seal (the round "Tap to open" button) ---------- */
   // Choose the design: "interlaced" (current) | "wax" | "stacked" | "foil" | "crescent" | "arabic" | "ornate" | "half" | "calm" | "patch" | "diamond"
@@ -77,6 +78,7 @@ window.WEDDING = {
 
   /* ---------- Pictures: set a line to false to switch that picture off and get the plain design back ---------- */
   coverArt: true,        // crescent moon, stars and desert dunes with palms on the cover. false = plain soft background
+  coverImage: "assets/cover-bg.webp",   // picture used as the whole cover background. "" = use the sky/palms art above instead
   photoBand: false,       // the hands photo section on the main page
   footerPhoto: false,     // soft hands photo behind the closing dua at the bottom
   photoCaption: ""    // text on the photo section ("" = no text)

@@ -273,3 +273,17 @@ body:not(.ready) #cover .frame,body:not(.ready) .cover-art{opacity:0}
 /* preview bar */
 #pv{position:fixed;left:10px;bottom:10px;z-index:70;display:flex;align-items:center;flex-wrap:wrap;gap:.2rem;max-width:calc(100% - 70px);padding:.3rem .5rem;border:1px solid var(--gold);border-radius:18px;background:rgba(255,253,246,.96);font:500 .6rem 'Jost',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 #pv[hidden]{display:none}#pv a{color:var(--sage);text-decoration:none;padding:.18rem .4rem;border-radius:999px}#pv a.on{background:var(--sage);color:#fff}
+
+/* ===== Cover with a picture (coverImage in wedding.js). The arch in the picture is the frame, so the gold frame is hidden ===== */
+body.cover-photo #cover{background:var(--cover-img) center/cover no-repeat,#efe6d3;transform-origin:50% 55%;will-change:transform,opacity;
+  transition:opacity 1.2s ease .2s,transform 1.6s cubic-bezier(.4,0,.2,1),visibility 0s linear 1.45s}
+body.cover-photo .cover-art{display:none}
+body.cover-photo #cover .frame{background:transparent;border-color:transparent;outline-color:transparent;padding:2.4rem 1.5rem 5.2rem}
+body.cover-photo #cover .frame::before{display:none}
+body.cover-photo #cover.open{transform:scale(1.14)}                      /* smooth "walk through the arch" while the cover fades */
+body.cover-photo #cover.open .frame{transform:scale(1.02);opacity:0}
+/* wider screens (computer, tablet, phone on its side): show the picture at full height in the middle, calm ivory on both sides */
+@media (min-aspect-ratio:2/3){
+  body.cover-photo #cover{left:calc(50% - 33.333vh);right:auto;width:66.667vh;box-shadow:0 0 0 100vmax #efe6d3}
+}
+@media (prefers-reduced-motion:reduce){body.cover-photo #cover{transition:none;transform:none!important}}
