@@ -274,11 +274,21 @@ body:not(.ready) #cover .frame,body:not(.ready) .cover-art{opacity:0}
 #pv{position:fixed;left:10px;bottom:10px;z-index:70;display:flex;align-items:center;flex-wrap:wrap;gap:.2rem;max-width:calc(100% - 70px);padding:.3rem .5rem;border:1px solid var(--gold);border-radius:18px;background:rgba(255,253,246,.96);font:500 .6rem 'Jost',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 #pv[hidden]{display:none}#pv a{color:var(--sage);text-decoration:none;padding:.18rem .4rem;border-radius:999px}#pv a.on{background:var(--sage);color:#fff}
 
-/* ===== Cover image: always show the complete picture ===== */
+/* ===== Full-screen wedding invitation cover ===== */
 
 body.cover-photo #cover {
-    background: var(--cover-img) center center / contain no-repeat, #efe6d3;
-    transform-origin: 50% 55%;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    background-image: var(--cover-img);
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    transform-origin: center center;
     will-change: transform, opacity;
 
     transition:
@@ -292,9 +302,14 @@ body.cover-photo .cover-art {
 }
 
 body.cover-photo #cover .frame {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+
     background: transparent;
-    border-color: transparent;
-    outline-color: transparent;
+    border: none;
+    outline: none;
+
     padding: 2.4rem 1.5rem 5.2rem;
 }
 
@@ -304,20 +319,17 @@ body.cover-photo #cover .frame::before {
 
 /* Opening animation */
 body.cover-photo #cover.open {
-    transform: scale(1.14);
+    transform: scale(1.04);
 }
 
 body.cover-photo #cover.open .frame {
-    transform: scale(1.02);
     opacity: 0;
 }
 
-/* All screen sizes */
-@media (max-width: 1200px) {
-    body.cover-photo #cover {
-        background-size: contain;
-        background-position: center center;
-        background-repeat: no-repeat;
+/* Mobile */
+@media (max-width: 600px) {
+    body.cover-photo #cover .frame {
+        padding: 2rem 1rem 3rem;
     }
 }
 
