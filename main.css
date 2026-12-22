@@ -75,3 +75,17 @@
 .page .comp{font-size:1.25rem}
 .page footer{padding-bottom:12rem}
 .page footer::before{display:block;height:11rem}
+
+/* Soft accents: verse arch, venue and save-the-date flowers */
+.page .card.t-sage .garland{display:none}
+.verse-arch{padding:1.6rem .9rem 2rem;background:linear-gradient(#e8ede0,#f7f6ec);border:1px solid var(--gold);outline:1px solid rgba(169,138,74,.4);outline-offset:6px;border-radius:50% 50% 14px 14px/130px 130px 14px 14px}
+.verse-arch .moon{width:76px;display:block;margin:0 auto .4rem}
+.page .verse-arch .verse{font-size:1.45rem}
+.venue-arch,.save-frame{position:relative}
+.venue-arch{padding-bottom:4.2rem!important}
+.venue-arch::before,.venue-arch::after,.save-frame::before,.save-frame::after{content:"";display:block;position:absolute;inset:auto;border:0;width:84px;aspect-ratio:526/534;background:url(assets/main/br.webp) center/contain no-repeat;opacity:.9;pointer-events:none;z-index:0}
+.venue-arch::before{left:-4px;bottom:-4px;transform:scaleX(-1)}
+.venue-arch::after{right:-4px;bottom:-4px}
+.save-frame::before,.save-frame::after{width:72px;aspect-ratio:480/575;top:-6px;background-image:url(assets/main/tl.webp)}
+.save-frame::before{left:-6px}
+.save-frame::after{right:-6px;transform:scaleX(-1)}
