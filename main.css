@@ -1,0 +1,54 @@
+/* ===== Main page design (loads after styles.css). Art lives in assets/main/ ===== */
+:root{--paper:#f5f0e4;--bg:#f5f0e4}
+.page{background:var(--paper)}
+.page .badge{display:none}
+.page .small{letter-spacing:.2em}
+
+/* 1. Names inside the lantern arch */
+.page .hero{padding:0 0 3rem;background:none}
+.arch{position:relative;aspect-ratio:756/1344;container-type:inline-size;background:url(assets/main/arch.webp) center/100% 100% no-repeat}
+.arch>div{position:absolute;left:11cqw;right:11cqw}
+.page .arch-top{top:17cqw;left:12cqw;right:24cqw}
+.arch-top .ar{font-size:5.6cqw;line-height:1.8}
+.arch-top .small{font-size:2.5cqw;margin:0}
+.arch-main{top:68cqw}
+.page .arch .names{font-size:12.5cqw;line-height:1.08;margin:0 0 3cqw}
+.page .arch .names i{font-size:7cqw}
+.page .arch .date{font-size:3.2cqw;color:var(--sage);margin:0}
+.page .arch .invited{font-size:4.6cqw}
+.page .cdwrap{position:relative}
+
+/* Sections are open paper with flowers, not boxes */
+.page .card,.page footer{display:block;margin:0;border:0;border-radius:0;box-shadow:none;text-align:center;background-color:var(--paper);background-repeat:no-repeat}
+
+/* 2. Families: rose corners */
+.page #family{padding:34% 1.6rem 36%;background-image:url(assets/main/roses-top.webp),url(assets/main/roses-bottom.webp);background-position:top,bottom;background-size:100% auto}
+.page .two{gap:0;margin:1rem auto}
+.page .two>div{border:0;border-radius:0;background:none;padding:1.1rem .5rem}
+.page .two>div+div{border-top:1px solid rgba(169,138,74,.4)}
+.page .two b{font:400 2.1rem 'Pinyon Script',cursive;letter-spacing:0;text-transform:none}
+
+/* 3. Date and venue: a second arch between two diagonal sprays */
+.page #date{padding:30% 1.4rem 34%;background-image:url(assets/main/spray-tl.webp),url(assets/main/spray-br.webp);background-position:left top,right bottom;background-size:58% auto,64% auto}
+.venue-arch{padding:4.2rem 1.1rem 2rem;border:1px solid var(--gold);outline:1px solid rgba(169,138,74,.45);outline-offset:6px;border-radius:50% 50% 14px 14px/170px 170px 14px 14px;background:rgba(255,253,247,.72)}
+
+/* 4. Save the date */
+.page #save{padding:2.5rem 1.4rem 46%;background-image:url(assets/main/blooms.webp);background-position:bottom;background-size:100% auto}
+
+/* 5. Quran verse under the crescent */
+.page .card.t-sage{padding:3rem 1.6rem;background:linear-gradient(var(--paper),#e9ede2 18%,#e9ede2 82%,var(--paper))}
+.crescent{display:block;width:150px;margin:0 auto .5rem;-webkit-mask:radial-gradient(closest-side,#000 82%,transparent);mask:radial-gradient(closest-side,#000 82%,transparent)}
+
+/* Compliments: daisies */
+.page #compliments{padding:2.5rem 1.4rem 58%;background-image:url(assets/main/daisies.webp);background-position:bottom;background-size:100% auto}
+
+/* Closing dua: lanterns */
+.page footer{padding:3rem 1.6rem 78%;background-image:url(assets/main/lanterns.webp);background-position:left bottom;background-size:88% auto}
+
+/* Computers: one elegant column, flowers framing the screen */
+@media (min-width:800px){
+  body{background:#f5f0e4 url(assets/main/desk.webp) center/cover fixed}
+  .page{display:block;max-width:520px;padding:0;box-shadow:0 0 60px rgba(110,90,50,.16)}
+  .page .names.big{font-size:12.5cqw}
+  .page .photo-band img{aspect-ratio:5/4}
+}

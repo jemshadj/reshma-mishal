@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@400;500&family=Pinyon+Script&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/cover-bg.webp">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="main.css">
 </head>
 <body class="lock">
 
@@ -48,11 +49,17 @@
 
   <!-- 1. NAMES + COUNTDOWN -->
   <section class="hero">
+    <div class="arch">
+      <div class="arch-top">
     <p class="ar gold" style="font-size:1.6rem">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
     <p class="small">We are getting married</p>
+      </div>
+      <div class="arch-main">
     <h2 class="names big"><span data-k="brideFull"></span><i>&amp;</i><span data-k="groomFull"></span></h2>
     <p class="small date" data-k="dateText"></p>
     <p class="note invited">You are warmly invited, Insha Allah</p>
+      </div>
+    </div>
     <div class="div"><svg class="ic"><use href="#i-star"/></svg></div>
     <div class="cdwrap">
       <p class="small" id="cdLabel" style="margin:.2rem 0 0">Counting down</p>
@@ -116,6 +123,7 @@
   <!-- 3. DATE & VENUE -->
   <section class="card t-gold rv" id="date">
     <div class="badge"><svg class="ic"><use href="#i-pin"/></svg></div>
+    <div class="venue-arch">
     <p class="small">Date &amp; Time</p>
     <p class="row"><svg class="ic"><use href="#i-cal"/></svg><span data-k="dateText"></span></p>
     <p class="row"><svg class="ic"><use href="#i-clock"/></svg><span data-k="eventName"></span>&nbsp;·&nbsp;<span data-k="timeText"></span></p>
@@ -125,6 +133,7 @@
       <h3 class="big-text" data-k="venueName"></h3>
     <p class="note" data-k="venueAddress"></p>
     <a id="dir" class="btn" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Get directions</a>
+    </div>
     </div>
   </section>
 
@@ -141,6 +150,7 @@
   <!-- 5. QURAN -->
   <section class="card t-sage wide rv">
     <div class="badge"><svg class="ic"><use href="#i-book"/></svg></div>
+    <img class="crescent" src="assets/main/crescent.webp" alt="" loading="lazy">
     <p class="small">Words of Allah</p>
     <p class="ar verse" data-k="verseArabic"></p>
     <p class="note" data-k="verseTranslation"></p>
