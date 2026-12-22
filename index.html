@@ -49,18 +49,13 @@
 
   <!-- 1. NAMES + COUNTDOWN -->
   <section class="hero">
-    <div class="arch">
-      <div class="arch-top">
+    <img class="moon" src="assets/main/moon.webp" alt="">
     <p class="ar gold" style="font-size:1.6rem">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
     <p class="small">We are getting married</p>
-      </div>
-      <div class="arch-main">
+      
     <h2 class="names big"><span data-k="brideFull"></span><i>&amp;</i><span data-k="groomFull"></span></h2>
     <p class="small date" data-k="dateText"></p>
     <p class="note invited">You are warmly invited, Insha Allah</p>
-      </div>
-    </div>
-    <div class="div"><svg class="ic"><use href="#i-star"/></svg></div>
     <div class="cdwrap">
       <p class="small" id="cdLabel" style="margin:.2rem 0 0">Counting down</p>
       <div class="count">
@@ -99,12 +94,13 @@
 
   <!-- 2. INVITATION WORDING -->
   <section class="card wide rv" id="family">
-    <div class="badge"><svg class="ic"><use href="#i-heart"/></svg></div>
+    <div class="garland" aria-hidden="true"><img src="assets/main/br.webp" alt=""><img src="assets/main/br.webp" alt=""></div>
+    
     <p class="ar gold" style="font-size:1.4rem" data-k="salaamArabic"></p>
     <p class="small" data-k="salaamText"></p>
     <p class="note" data-k="invitationIntro"></p>
     <div class="div"><svg class="ic"><use href="#i-star"/></svg></div>
-    <p class="small">Our families</p>
+    <h3 class="title">Our families</h3>
     <div class="two">
       <div><b>Bride’s family</b><span data-k="brideParents"></span><em class="addr" data-k="brideAddress"></em><em class="more" id="brideMore"></em></div>
       <div><b>Groom’s family</b><span data-k="groomParents"></span><em class="addr" data-k="groomAddress"></em><em class="more" id="groomMore"></em></div>
@@ -123,6 +119,7 @@
   <!-- 3. DATE & VENUE -->
   <section class="card t-gold rv" id="date">
     <div class="badge"><svg class="ic"><use href="#i-pin"/></svg></div>
+    <div class="lamps" aria-hidden="true"><img src="assets/main/lamp.webp" alt=""><img src="assets/main/lamp.webp" alt=""></div>
     <div class="venue-arch">
     <p class="small">Date &amp; Time</p>
     <p class="row"><svg class="ic"><use href="#i-cal"/></svg><span data-k="dateText"></span></p>
@@ -140,17 +137,20 @@
   <!-- 4. SAVE THE DATE -->
   <section class="card rv" id="save">
     <div class="badge"><svg class="ic"><use href="#i-bell"/></svg></div>
-    <p class="small">Save the date</p>
+    <div class="save-frame">
+    <h3 class="title">Save the date</h3>
+    <div class="tile"><span id="tm"></span><b id="td"></b><span id="ty"></span></div>
     <p class="note">Add it to your phone calendar with a reminder.</p>
     <div class="btns"><a id="gcal" class="btn" target="_blank" rel="noopener"><svg class="ic"><use href="#i-cal"/></svg>Google Calendar</a>
     <button id="ics" class="btn ghost"><svg class="ic"><use href="#i-bell"/></svg>Phone calendar</button>
     <button id="pdf" class="btn ghost"><svg class="ic"><use href="#i-down"/></svg>Invitation PDF</button></div>
+    </div>
   </section>
 
   <!-- 5. QURAN -->
   <section class="card t-sage wide rv">
+    <div class="garland" aria-hidden="true"><img src="assets/main/br.webp" alt=""><img src="assets/main/br.webp" alt=""></div>
     <div class="badge"><svg class="ic"><use href="#i-book"/></svg></div>
-    <img class="crescent" src="assets/main/crescent.webp" alt="" loading="lazy">
     <p class="small">Words of Allah</p>
     <p class="ar verse" data-k="verseArabic"></p>
     <p class="note" data-k="verseTranslation"></p>
@@ -159,9 +159,11 @@
 
   <!-- BEST COMPLIMENTS FROM (stays hidden until you add names in wedding.js) -->
   <section class="card rv" id="compliments" hidden>
+    <div class="frame-in">
     <h3 class="comp-title" data-k="complimentsTitle"></h3>
     <div class="div"><svg class="ic"><use href="#i-star"/></svg></div>
     <div id="complimentsList"></div>
+    </div>
   </section>
 
   <!-- FOOTER -->
@@ -182,5 +184,11 @@
 
 <script src="wedding.js"></script>
 <script src="script.js"></script>
+<script>
+(function(){var d=new Date(WEDDING.date+'T12:00:00'),f=function(o){return d.toLocaleDateString('en-GB',o)};
+document.getElementById('tm').textContent=f({month:'long'});
+document.getElementById('td').textContent=d.getDate();
+document.getElementById('ty').textContent=f({weekday:'long'})+' '+d.getFullYear();})();
+</script>
 </body>
 </html>

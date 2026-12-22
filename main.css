@@ -1,54 +1,77 @@
-/* ===== Main page design (loads after styles.css). Art lives in assets/main/ ===== */
+/* Main page: one continuous sheet of paper, no section boxes. Art in assets/main/ */
 :root{--paper:#f5f0e4;--bg:#f5f0e4}
 .page{background:var(--paper)}
-.page .badge{display:none}
-.page .small{letter-spacing:.2em}
+.page .badge,.page .cue,.page .hero .div{display:none}
+.page .card,.page footer{position:relative;display:block;margin:0;padding:3.5rem 1.5rem;border:0;border-radius:0;box-shadow:none;background:none;text-align:center}
+.page .card::before,.page .card::after,.page footer::before,.hero::before,.hero::after{content:"";position:absolute;pointer-events:none;background:no-repeat center/contain}
 
-/* 1. Names inside the lantern arch */
-.page .hero{padding:0 0 3rem;background:none}
-.arch{position:relative;aspect-ratio:756/1344;container-type:inline-size;background:url(assets/main/arch.webp) center/100% 100% no-repeat}
-.arch>div{position:absolute;left:11cqw;right:11cqw}
-.page .arch-top{top:17cqw;left:12cqw;right:24cqw}
-.arch-top .ar{font-size:5.6cqw;line-height:1.8}
-.arch-top .small{font-size:2.5cqw;margin:0}
-.arch-main{top:68cqw}
-.page .arch .names{font-size:12.5cqw;line-height:1.08;margin:0 0 3cqw}
-.page .arch .names i{font-size:7cqw}
-.page .arch .date{font-size:3.2cqw;color:var(--sage);margin:0}
-.page .arch .invited{font-size:4.6cqw}
-.page .cdwrap{position:relative}
+/* First screen: crescent, names, countdown, mosque */
+.page .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:1.2rem 1rem 130px;background:url(assets/mosque.webp) center bottom/100% auto no-repeat}
+.hero::before,.hero::after{top:0;width:31%;aspect-ratio:480/575;background-image:url(assets/main/tl.webp)!important}
+.hero::before{left:0}.hero::after{right:0;transform:scaleX(-1)}
+.hero>*{position:relative;z-index:1}
+.moon{width:92px}
+.page .hero .ar{font-size:1.55rem!important;margin-top:.3rem}
+.page .hero .small{margin:.2rem 0}
+.page .hero .names.big{font-size:3.5rem;line-height:1.02;margin:.4rem 0}
+.page .hero .names i{font-size:1.8rem}
+.page .hero .invited{font-size:1.1rem}
+.page .cdwrap{width:100%;margin-top:1rem}
 
-/* Sections are open paper with flowers, not boxes */
-.page .card,.page footer{display:block;margin:0;border:0;border-radius:0;box-shadow:none;text-align:center;background-color:var(--paper);background-repeat:no-repeat}
+/* Families: two arched keepsake cards */
+.page #family .two{display:grid;grid-template-columns:1fr;gap:1rem;margin:1.5rem auto}
+.page .two>div{padding:2.2rem 1rem 1.3rem;border:1px solid var(--gold);outline:1px solid rgba(169,138,74,.35);outline-offset:5px;border-radius:120px 120px 16px 16px/70px 70px 16px 16px;background:#fffdf7}
+.page .two b{font:400 2rem 'Pinyon Script',cursive;letter-spacing:0;text-transform:none}
+.page #family::before{width:23%;aspect-ratio:300/604;right:-4%;top:-9rem;background-image:url(assets/main/right.webp)}
 
-/* 2. Families: rose corners */
-.page #family{padding:34% 1.6rem 36%;background-image:url(assets/main/roses-top.webp),url(assets/main/roses-bottom.webp);background-position:top,bottom;background-size:100% auto}
-.page .two{gap:0;margin:1rem auto}
-.page .two>div{border:0;border-radius:0;background:none;padding:1.1rem .5rem}
-.page .two>div+div{border-top:1px solid rgba(169,138,74,.4)}
-.page .two b{font:400 2.1rem 'Pinyon Script',cursive;letter-spacing:0;text-transform:none}
+/* Date and venue: arch frame */
+.venue-arch{position:relative;padding:4rem 1.1rem 2rem;border:1px solid var(--gold);outline:1px solid rgba(169,138,74,.45);outline-offset:6px;border-radius:50% 50% 14px 14px/160px 160px 14px 14px;background:#fffdf7}
+.page #date::after{z-index:1;width:46%;aspect-ratio:526/534;right:0;bottom:-1.5rem;background-image:url(assets/main/br.webp)}
+.page #date{padding-bottom:8rem}
 
-/* 3. Date and venue: a second arch between two diagonal sprays */
-.page #date{padding:30% 1.4rem 34%;background-image:url(assets/main/spray-tl.webp),url(assets/main/spray-br.webp);background-position:left top,right bottom;background-size:58% auto,64% auto}
-.venue-arch{padding:4.2rem 1.1rem 2rem;border:1px solid var(--gold);outline:1px solid rgba(169,138,74,.45);outline-offset:6px;border-radius:50% 50% 14px 14px/170px 170px 14px 14px;background:rgba(255,253,247,.72)}
+/* Save the date: cut-corner frame, a different shape from the venue */
+.save-frame{--c:26px;position:relative;isolation:isolate;padding:2.2rem 1rem;background:var(--gold);clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.save-frame::before,.save-frame::after{content:"";position:absolute;z-index:-1;inset:1.5px;background:#fffdf7;clip-path:inherit}
+.save-frame::after{inset:9px;background:none;border:1px dashed rgba(169,138,74,.55);clip-path:none;border-radius:14px}
+.save-date{font:400 2.1rem/1.2 'Pinyon Script',cursive;color:var(--sage)}
+.page #save::before{width:30%;aspect-ratio:300/604;left:-5%;bottom:-7rem;background-image:url(assets/main/left.webp)}
 
-/* 4. Save the date */
-.page #save{padding:2.5rem 1.4rem 46%;background-image:url(assets/main/blooms.webp);background-position:bottom;background-size:100% auto}
+.page .card.t-sage{padding-top:5rem}
+.page #compliments::before{width:22%;aspect-ratio:300/604;right:-6%;top:-6rem;opacity:.9;background-image:url(assets/main/right.webp)}
+.page footer{padding-bottom:13rem}
+.page footer::before{left:0;right:0;bottom:0;height:13rem;background:url(assets/main/left.webp) left bottom/auto 100% no-repeat,url(assets/main/right.webp) right bottom/auto 100% no-repeat}
 
-/* 5. Quran verse under the crescent */
-.page .card.t-sage{padding:3rem 1.6rem;background:linear-gradient(var(--paper),#e9ede2 18%,#e9ede2 82%,var(--paper))}
-.crescent{display:block;width:150px;margin:0 auto .5rem;-webkit-mask:radial-gradient(closest-side,#000 82%,transparent);mask:radial-gradient(closest-side,#000 82%,transparent)}
-
-/* Compliments: daisies */
-.page #compliments{padding:2.5rem 1.4rem 58%;background-image:url(assets/main/daisies.webp);background-position:bottom;background-size:100% auto}
-
-/* Closing dua: lanterns */
-.page footer{padding:3rem 1.6rem 78%;background-image:url(assets/main/lanterns.webp);background-position:left bottom;background-size:88% auto}
-
-/* Computers: one elegant column, flowers framing the screen */
 @media (min-width:800px){
   body{background:#f5f0e4 url(assets/main/desk.webp) center/cover fixed}
-  .page{display:block;max-width:520px;padding:0;box-shadow:0 0 60px rgba(110,90,50,.16)}
-  .page .names.big{font-size:12.5cqw}
-  .page .photo-band img{aspect-ratio:5/4}
+  .page{display:block;max-width:480px;padding:0;box-shadow:0 0 60px rgba(110,90,50,.16)}
 }
+
+/* Theme layer: gold frame lines down the page, matched headings, lanterns and garlands */
+.page{position:relative}
+.page::after{content:"";position:absolute;inset:8px;border:1px solid rgba(169,138,74,.45);outline:1px solid rgba(169,138,74,.22);outline-offset:-6px;border-radius:14px;pointer-events:none}
+.page .hero{padding-bottom:min(34vw,160px)}
+.page .hero .moon{margin-top:.6rem}
+.page .hero .ar{margin-top:auto;padding-top:1.5rem}
+.page .hero .cue{display:flex;margin-top:1.2rem}
+.page .card::before,.page .card::after{display:none}
+.page .card,.page footer{padding:2.8rem 1.6rem}
+.garland{display:flex;justify-content:center;margin:0 auto 1.6rem;max-width:300px}
+.garland img{width:50%;height:auto;margin:0 -4%}
+.garland img+img{transform:scaleX(-1)}
+.title{font:400 2.4rem/1.25 'Pinyon Script',cursive;color:var(--gold);margin-bottom:.8rem}
+.lamps{display:flex;justify-content:space-between;max-width:250px;margin:-2.8rem auto -1.5rem}
+.lamps img{width:40px;height:auto}
+.page #date{padding-top:1rem}
+.venue-arch{padding-top:4rem}
+
+.save-frame{clip-path:none;background:#fffdf7;border:1px solid var(--gold);outline:1px solid rgba(169,138,74,.4);outline-offset:6px;border-radius:14px;padding:1.8rem .8rem}
+.save-frame::before,.save-frame::after{display:none}
+.tile{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.8rem;margin:.6rem 0 1rem;color:var(--sage)}
+.tile b{font-size:4.6rem;line-height:1;font-weight:600;padding:0 1rem;border-inline:1px solid var(--gold)}
+.tile span{font:400 .9rem 'Jost',sans-serif}
+
+.page .comp-title{font-size:2.2rem}
+#compliments .frame-in{padding:2rem .8rem;background:#fffdf7;border:1px solid var(--gold);border-radius:150px 150px 14px 14px/80px 80px 14px 14px}
+.page .comp{font-size:1.25rem}
+.page footer{padding-bottom:12rem}
+.page footer::before{display:block;height:11rem}
