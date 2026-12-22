@@ -89,3 +89,8 @@
 .save-frame::before,.save-frame::after{width:72px;aspect-ratio:480/575;top:-6px;background-image:url(assets/main/tl.webp)}
 .save-frame::before{left:-6px}
 .save-frame::after{right:-6px;transform:scaleX(-1)}
+
+/* Draw behind the Android / iPhone gesture bar (needs viewport-fit=cover in index.html) */
+body{background-color:var(--paper)}
+#music{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+#pv{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
