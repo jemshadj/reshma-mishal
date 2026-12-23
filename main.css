@@ -60,7 +60,7 @@
 .garland img+img{transform:scaleX(-1)}
 .title{font:400 2.4rem/1.25 'Pinyon Script',cursive;color:var(--gold);margin-bottom:.8rem}
 .lamps{display:flex;justify-content:space-between;max-width:250px;margin:-2.8rem auto -1.5rem}
-.lamps img{width:40px;height:auto}
+.lamps{align-items:flex-start;max-width:290px}.lamps img{width:62px;height:auto}.lamps img+img{width:70px}
 .page #date{padding-top:1rem}
 .venue-arch{padding-top:4rem}
 
@@ -94,3 +94,6 @@
 body{background-color:var(--paper)}
 #music{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 #pv{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+/* Lantern positions: matched pair near the sides, hanging beside the arch shoulders */
+.page #date .lamps{max-width:none;margin:-2.8rem -1.6rem -3rem;padding:0 calc(19% - 28px)}
+.page #date .lamps img{width:56px}
