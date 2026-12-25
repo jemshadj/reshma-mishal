@@ -13,18 +13,18 @@ window.WEDDING = {
   // Leave "" to use the short names above.
   groomFull: "Mishal. M",    // e.g. "Mishal M"  or  "Mishal Minhaj"
   brideFull: "Reshma. J",    // e.g. "Reshma J"  or  "Reshma Jalaludeen"
-  groomParents: "S/o M. K. Minhaj & Dr. P. A. Sherena ",      // EXAMPLE
-  brideParents: "D/o Jalaludeen. M & Sajina Begam. A", // EXAMPLE
+  groomParents: "S/o M K Minhaj & Dr. P A Sherena ",      // EXAMPLE
+  brideParents: "D/o Jalaludeen M & Sajina Begam A", // EXAMPLE
   groomAddress: "Muthalper House, Palace Road, Chalakudy",   // type the groom's home address here (leave "" to hide it)
   brideAddress: "Baithul Noor, E K Nagar, Illiyamkadu, Peruvemba",   // type the bride's home address here (leave "" to hide it)
   // OPTIONAL extra details for each family. Leave "" to hide a line. Several phone numbers: separate with commas.
-  groomPostOffice: "Chalakudi Head Post Office",   groomPin: "680307",   groomPhone: "~",     // e.g. "Chalakudy",  "680307",  "+91 98765 43210"
+  groomPostOffice: "",   groomPin: "",   groomPhone: "~",     // e.g. "Chalakudy",  "680307",  "+91 98765 43210"
   bridePostOffice: "Peruvemba",   bridePin: "678531",   bridePhone: "+91-8547928316",
 
   /* ---------- Date & time (used by countdown, calendar and PDF) ---------- */
   eventName: "Nikah",
   date: "2027-05-08",     // YYYY-MM-DD
-  time: "10:30",          // 24-hour clock, HH:MM  (15:30 = 3:30 PM)
+  time: "11:30",          // 24-hour clock, HH:MM  (15:30 = 3:30 PM)
   timezone: "+05:30",     // India. Leave as it is.
   durationHours: 4,       // how long the calendar reminder lasts
  
@@ -52,7 +52,7 @@ window.WEDDING = {
   /* ---------- "Best compliments from" (bottom of the page) ---------- */
   // Leave the list empty [] and the whole section stays hidden. Add one name or line per item:
   complimentsTitle: "Best Compliments From",
-  compliments: ["Muhammed Jemshad J", "Rehana Fathima J" , "Our dear relatives and friends", "Neighbours and well-wishers"],      // e.g. ["Our dear relatives and friends", "Neighbours and well-wishers"]
+  compliments: ["Jemshi", "Rehana" , "Our dear relatives and friends", "Neighbours and well-wishers"],      // e.g. ["Our dear relatives and friends", "Neighbours and well-wishers"]
 
   /* ---------- Quran verse (main) ---------- */
   verseArabic: "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ",
