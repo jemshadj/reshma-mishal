@@ -30,7 +30,7 @@ window.WEDDING = {
  
   /* ---------- Venue ---------- */
   venueName: "MALAZ Convention Center",                 // EXAMPLE
-  venueAddress: "MJ45+P3V, Thenkurshi road, pannicode, kunissery, Erimayur-II, Keralam 678681",   // EXAMPLE
+  venueAddress: "Pannicode,Kunissery",   // EXAMPLE
   // Open Google Maps, find your venue, press Share > Copy link, paste it here:
   mapsUrl: "https://maps.app.goo.gl/7xWqEGkuCf2ozobPA",
   // Used only if mapsUrl is empty. Write the venue name and town:
