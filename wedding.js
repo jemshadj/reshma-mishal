@@ -11,8 +11,8 @@ window.WEDDING = {
   bride: "Reshma",
   // FULL names (or name + initial) - shown on the opening page, the PDF and the calendar reminder.
   // Leave "" to use the short names above.
-  groomFull: "Mishal. M",    // e.g. "Mishal M"  or  "Mishal Minhaj"
-  brideFull: "Reshma. J",    // e.g. "Reshma J"  or  "Reshma Jalaludeen"
+  groomFull: "Mishal M Minhaj",    // e.g. "Mishal M"  or  "Mishal Minhaj"
+  brideFull: "Reshma J",    // e.g. "Reshma J"  or  "Reshma Jalaludeen"
   groomParents: "S/o M K Minhaj & Dr. P A Sherena ",      // EXAMPLE
   brideParents: "D/o Jalaludeen M & Sajina Begam A", // EXAMPLE
   groomAddress: "Muthalper House, Palace Road, Chalakudy",   // type the groom's home address here (leave "" to hide it)
